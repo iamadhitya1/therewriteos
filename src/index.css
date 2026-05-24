@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Your custom dark theme overrides */
+body {
+  @apply bg-[#0a0a0a] text-[#E0E0E0] font-mono;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optional: accent color (used in text-accent, bg-accent, etc.) */
+.text-accent {
+  color: #00ff9d;
+}
+
+.bg-accent {
+  background-color: #00ff9d;
+}
+
+/* Make headings bold and spaced */
+h1, h2, h3, h4 {
+  @apply font-bold tracking-tight;
+}
+
+/* Buttons (optional global style) */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}

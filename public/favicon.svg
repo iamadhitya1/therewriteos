@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="14" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="80" fill="#0a0a0a" />
+
+  <!-- Terminal window bar -->
+  <rect x="48" y="48" width="416" height="32" rx="6" fill="#1a1a1a" />
+  <circle cx="80"  cy="64" r="8" fill="#ff5f56" />
+  <circle cx="108" cy="64" r="8" fill="#ffbd2e" />
+  <circle cx="136" cy="64" r="8" fill="#27ca40" />
+
+  <!-- >_ prompt -->
+  <g filter="url(#glow)">
+    <!-- > chevron -->
+    <polyline
+      points="90,210 178,272 90,334"
+      fill="none"
+      stroke="#39FF14"
+      stroke-width="36"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <!-- _ underscore / cursor -->
+    <rect x="204" y="308" width="120" height="32" rx="4" fill="#39FF14" />
+
+    <!-- blinking block cursor after underscore -->
+    <rect x="340" y="234" width="32" height="100" rx="4" fill="#39FF14" opacity="0.85" />
+  </g>
+</svg>
