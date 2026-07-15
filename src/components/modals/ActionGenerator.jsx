@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Shuffle, Rocket, Check } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
-// Changed from developer projects to universal momentum-building actions
 const microActions = [
   "Write down 3 things you are grateful for right now.",
   "Drink a full glass of water.",
@@ -22,24 +22,25 @@ const microActions = [
 ];
 
 export default function ActionGenerator() {
+  const { user } = useUser();
+  const uid = user?.id;
+  const actionsKey = uid ? `rewrite_completed_actions_${uid}` : 'rewrite_completed_actions';
+
   const [currentAction, setCurrentAction] = useState(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [completedActions, setCompletedActions] = useState(() => {
-    const saved = localStorage.getItem('rewrite_completed_actions');
+    const saved = localStorage.getItem(actionsKey);
     return saved ? JSON.parse(saved) : [];
   });
 
   const generateAction = () => {
     setIsSpinning(true);
-    
-    // Simulate spinning through options
     let spins = 0;
     const maxSpins = 10;
     const interval = setInterval(() => {
       const randomIndex = Math.floor(Math.random() * microActions.length);
       setCurrentAction(microActions[randomIndex]);
       spins++;
-      
       if (spins >= maxSpins) {
         clearInterval(interval);
         setIsSpinning(false);
@@ -51,8 +52,8 @@ export default function ActionGenerator() {
     if (currentAction && !completedActions.includes(currentAction)) {
       const updated = [...completedActions, currentAction];
       setCompletedActions(updated);
-      localStorage.setItem('rewrite_completed_actions', JSON.stringify(updated));
-      recordActivity();
+      localStorage.setItem(actionsKey, JSON.stringify(updated));
+      recordActivity(uid);
     }
   };
 
@@ -110,7 +111,7 @@ export default function ActionGenerator() {
           <span className="text-[#39FF14]">{completedActions.length}</span>
         </div>
         <div className="w-full bg-[#333] h-1 mt-2">
-          <div 
+          <div
             className="bg-[#39FF14] h-1 transition-all"
             style={{ width: `${Math.min((completedActions.length / 10) * 100, 100)}%` }}
           />

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Copy, Check, Briefcase, Users, Home } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 const scripts = {
   work: [
@@ -27,6 +28,7 @@ const scripts = {
 };
 
 export default function AccessDenied() {
+  const { user } = useUser();
   const [activeTab, setActiveTab] = useState("work");
   const [copiedIndex, setCopiedIndex] = useState(null);
 
@@ -40,13 +42,12 @@ export default function AccessDenied() {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
-    recordActivity();
+    recordActivity(user?.id);
   };
 
   return (
     <div>
       <div className="mb-6 text-center">
-        {/* Changed from ACCESS_DENIED.exe to BOUNDARY SCRIPTS */}
         <p className="text-[11px] text-[#888] mb-2">// BOUNDARY SCRIPTS</p>
         <p className="text-sm text-[#E0E0E0]">
           "Setting boundaries isn't rude. It's self-preservation."

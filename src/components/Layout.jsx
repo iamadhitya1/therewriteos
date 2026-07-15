@@ -1,25 +1,23 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import { UserButton } from "@clerk/clerk-react";
 import {
   LayoutDashboard,
   Wrench,
   Code2,
   Info,
   Terminal,
-  X
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function Layout({ children }) {
   const location = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (path) => location.pathname === path;
 
   const navItems = [
-    { path: "/", icon: LayoutDashboard, label: "DASHBOARD" },
-    { path: "/toolkit", icon: Wrench, label: "TOOLKIT" },
-    { path: "/journal", icon: Code2, label: "JOURNAL" },
+    { path: "/", icon: LayoutDashboard, label: "DASH" },
+    { path: "/toolkit", icon: Wrench, label: "TOOLS" },
+    { path: "/journal", icon: Code2, label: "LOG" },
     { path: "/about", icon: Info, label: "ABOUT" },
   ];
 
@@ -27,24 +25,24 @@ export default function Layout({ children }) {
     <div className="min-h-screen bg-[#0a0a0a] text-[#E0E0E0] font-mono relative">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-        
+
         * {
           font-family: 'JetBrains Mono', 'Courier New', monospace;
         }
-        
+
         ::-webkit-scrollbar {
           width: 6px;
           height: 6px;
         }
-        
+
         ::-webkit-scrollbar-track {
           background: #0a0a0a;
         }
-        
+
         ::-webkit-scrollbar-thumb {
           background: #333;
         }
-        
+
         ::-webkit-scrollbar-thumb:hover {
           background: #39FF14;
         }
@@ -90,7 +88,7 @@ export default function Layout({ children }) {
               to={item.path}
               className={`flex flex-col items-center justify-center w-16 h-16 transition-all duration-300 ${
                 isActive(item.path)
-                  ? "bg-[#39FF14]/10 text-[#39FF14] border-l-4 border-[#39FF14] shadow-[0_0_15px_rgba(57,255,20,0.3)]" 
+                  ? "bg-[#39FF14]/10 text-[#39FF14] border-l-4 border-[#39FF14] shadow-[0_0_15px_rgba(57,255,20,0.3)]"
                   : "text-[#888] hover:text-[#E0E0E0] hover:bg-[#1a1a1a] hover:shadow-[0_0_10px_rgba(57,255,20,0.15)]"
               }`}
             >
@@ -99,10 +97,23 @@ export default function Layout({ children }) {
             </Link>
           ))}
         </nav>
+        {/* User avatar at bottom of sidebar */}
+        <div className="mb-2">
+          <UserButton afterSignOutUrl="/" />
+        </div>
         <div className="text-[8px] text-[#333] rotate-180 writing-vertical-rl">
           v1.0.0_REWRITE_OS
         </div>
       </aside>
+
+      {/* Mobile Top Header */}
+      <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#121212] border-b border-[#333] sticky top-0 z-40">
+        <div className="flex items-center gap-2">
+          <Terminal className="w-5 h-5 text-[#39FF14]" />
+          <span className="text-[#39FF14] text-sm font-bold uppercase tracking-widest">REWRITE_OS</span>
+        </div>
+        <UserButton afterSignOutUrl="/" />
+      </header>
 
       {/* Main Content */}
       <main className="lg:ml-20 pb-24 lg:pb-0 min-h-screen">
@@ -118,7 +129,7 @@ export default function Layout({ children }) {
               to={item.path}
               className={`flex flex-col items-center justify-center flex-1 h-full transition-all duration-300 ${
                 isActive(item.path)
-                  ? "text-[#39FF14] border-t-4 border-[#39FF14] bg-[#39FF14]/5 shadow-[0_-4px_15px_rgba(57,255,20,0.2)]" 
+                  ? "text-[#39FF14] border-t-4 border-[#39FF14] bg-[#39FF14]/5 shadow-[0_-4px_15px_rgba(57,255,20,0.2)]"
                   : "text-[#888] hover:text-[#E0E0E0]"
               }`}
             >
@@ -128,49 +139,6 @@ export default function Layout({ children }) {
           ))}
         </div>
       </nav>
-
-      {/* Mobile Slide-in Menu (full screen overlay) */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="lg:hidden fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex flex-col"
-          >
-            <div className="flex items-center justify-between p-6 border-b border-[#333]">
-              <div className="text-2xl font-black bg-gradient-to-r from-[#39FF14] to-[#00ff9d] bg-clip-text text-transparent">
-                Rewrite OS
-              </div>
-              <button onClick={() => setMobileMenuOpen(false)}>
-                <X size={32} className="text-[#39FF14]" />
-              </button>
-            </div>
-
-            <nav className="flex flex-col gap-8 p-8 text-center text-xl">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`transition-all duration-300 ${
-                    isActive(item.path)
-                      ? "text-[#39FF14] font-bold scale-105" 
-                      : "text-[#aaa] hover:text-[#39FF14] hover:scale-105"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="mt-auto p-6 text-center text-sm text-[#888] border-t border-[#333]">
-              © 2026 Rewrite Labs • Debug Your Life
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

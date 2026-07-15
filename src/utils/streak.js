@@ -1,11 +1,17 @@
 /**
  * Rewrite OS – Streak Utility
  * Streak is earned by actually USING a tool, not just visiting the app.
+ * All keys are user-specific when a userId is provided.
  */
 
-export function recordActivity() {
+function getKey(userId) {
+  return userId ? `rewrite_streak_${userId}` : 'rewrite_streak';
+}
+
+export function recordActivity(userId) {
+  const key = getKey(userId);
   const today = new Date().toDateString();
-  const saved = localStorage.getItem('rewrite_streak');
+  const saved = localStorage.getItem(key);
   let data = saved ? JSON.parse(saved) : { count: 0, lastDate: null, bestStreak: 0 };
 
   // Already earned today — don't double-count
@@ -16,12 +22,13 @@ export function recordActivity() {
   const newBest = Math.max(newCount, data.bestStreak || 0);
 
   const updated = { count: newCount, lastDate: today, bestStreak: newBest };
-  localStorage.setItem('rewrite_streak', JSON.stringify(updated));
+  localStorage.setItem(key, JSON.stringify(updated));
   return updated;
 }
 
-export function getStreak() {
-  const saved = localStorage.getItem('rewrite_streak');
+export function getStreak(userId) {
+  const key = getKey(userId);
+  const saved = localStorage.getItem(key);
   if (!saved) return { count: 0, bestStreak: 0, earnedToday: false };
 
   const data = JSON.parse(saved);

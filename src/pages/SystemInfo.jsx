@@ -1,7 +1,8 @@
 import React from "react";
-import { 
-  Info, 
-  ExternalLink, 
+import { Link } from "react-router-dom";
+import {
+  Info,
+  ExternalLink,
   BookOpen,
   Cpu,
   Code,
@@ -40,6 +41,21 @@ export default function SystemInfo() {
         <p className="text-base lg:text-lg text-[#aaa] max-w-3xl mx-auto leading-relaxed">
           The Rewrite OS is built to help you debug your mindset, patch mental blocks, and ship a better version of yourself.
         </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <a
+            href="mailto:rewritelabshq@gmail.com?subject=Rewrite%20OS%20Support"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#39FF14]/50 text-[#39FF14] text-xs font-bold uppercase tracking-widest hover:bg-[#39FF14]/10 transition-all"
+          >
+            Contact Support
+          </a>
+          <Link
+            to="/legal"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#333] text-[#888] text-xs font-bold uppercase tracking-widest hover:border-[#39FF14]/50 hover:text-[#39FF14] transition-all"
+          >
+            Privacy &amp; Terms
+          </Link>
+        </div>
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">

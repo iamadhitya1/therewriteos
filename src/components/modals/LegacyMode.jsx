@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Save, RefreshCw } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 const prompts = [
   "What would you work on if money wasn't a factor?",
@@ -14,9 +15,13 @@ const prompts = [
 ];
 
 export default function LegacyMode() {
+  const { user } = useUser();
+  const uid = user?.id;
+  const answersKey = uid ? `rewrite_purpose_answers_${uid}` : 'rewrite_purpose_answers';
+
   const [currentPrompt, setCurrentPrompt] = useState(0);
   const [answers, setAnswers] = useState(() => {
-    const saved = localStorage.getItem('rewrite_purpose_answers');
+    const saved = localStorage.getItem(answersKey);
     return saved ? JSON.parse(saved) : {};
   });
   const [currentAnswer, setCurrentAnswer] = useState("");
@@ -29,8 +34,8 @@ export default function LegacyMode() {
     if (!currentAnswer.trim()) return;
     const updated = { ...answers, [currentPrompt]: currentAnswer };
     setAnswers(updated);
-    localStorage.setItem('rewrite_purpose_answers', JSON.stringify(updated));
-    recordActivity();
+    localStorage.setItem(answersKey, JSON.stringify(updated));
+    recordActivity(uid);
   };
 
   const nextPrompt = () => {
@@ -56,7 +61,7 @@ export default function LegacyMode() {
           <span>{progress}/{prompts.length} ANSWERED</span>
         </div>
         <div className="w-full bg-[#333] h-1">
-          <div 
+          <div
             className="bg-[#39FF14] h-1 transition-all"
             style={{ width: `${(progress / prompts.length) * 100}%` }}
           />

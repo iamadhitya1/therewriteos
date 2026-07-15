@@ -6,18 +6,22 @@ import TechMarquee from "@/components/rewrite/TechMarquee";
 import { motion } from "framer-motion";
 import { getStreak } from "@/utils/streak";
 import { Link } from "react-router-dom";
+import { useUser } from "@clerk/clerk-react";
 
 export default function Dashboard() {
-  const { count: streak, bestStreak, earnedToday } = getStreak();
+  const { user } = useUser();
+  const uid = user?.id;
 
-  // Real stats from localStorage — no fake numbers
+  const { count: streak, bestStreak, earnedToday } = getStreak(uid);
+
+  // Real stats from localStorage — keyed by user id
   const winsCount = (() => {
-    const saved = localStorage.getItem('rewrite_wins');
+    const saved = localStorage.getItem(uid ? `rewrite_wins_${uid}` : 'rewrite_wins');
     return saved ? JSON.parse(saved).length : 0;
   })();
 
   const journalCount = (() => {
-    const saved = localStorage.getItem('rewrite_journal');
+    const saved = localStorage.getItem(uid ? `rewrite_journal_${uid}` : 'rewrite_journal');
     return saved ? JSON.parse(saved).length : 0;
   })();
 

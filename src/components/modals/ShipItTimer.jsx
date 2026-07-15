@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Play, Pause, RotateCcw, CheckCircle } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 export default function ShipItTimer() {
+  const { user } = useUser();
   const [timeLeft, setTimeLeft] = useState(60 * 60); // 60 minutes
   const [isRunning, setIsRunning] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -15,7 +17,7 @@ export default function ShipItTimer() {
           if (prev <= 1) {
             setIsRunning(false);
             setIsComplete(true);
-            recordActivity();
+            recordActivity(user?.id);
             return 0;
           }
           return prev - 1;
@@ -23,7 +25,7 @@ export default function ShipItTimer() {
       }, 1000);
     }
     return () => clearInterval(intervalRef.current);
-  }, [isRunning]);
+  }, [isRunning, user?.id]);
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -50,21 +52,9 @@ export default function ShipItTimer() {
 
       <div className="relative w-48 h-48 mx-auto mb-6">
         <svg className="w-full h-full transform -rotate-90">
+          <circle cx="96" cy="96" r="88" fill="none" stroke="#333" strokeWidth="4" />
           <circle
-            cx="96"
-            cy="96"
-            r="88"
-            fill="none"
-            stroke="#333"
-            strokeWidth="4"
-          />
-          <circle
-            cx="96"
-            cy="96"
-            r="88"
-            fill="none"
-            stroke="#39FF14"
-            strokeWidth="4"
+            cx="96" cy="96" r="88" fill="none" stroke="#39FF14" strokeWidth="4"
             strokeDasharray={553}
             strokeDashoffset={553 - (553 * progress) / 100}
             className="transition-all duration-1000"

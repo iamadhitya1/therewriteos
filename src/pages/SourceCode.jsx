@@ -3,20 +3,25 @@ import { Code2, GitCommit, Trash2, Clock, Trophy, Plus, Zap } from "lucide-react
 import TerminalCard from "@/components/rewrite/TerminalCard";
 import { motion, AnimatePresence } from "framer-motion";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 export default function SourceCode() {
+  const { user } = useUser();
+  const uid = user?.id;
+
   const [activeTab, setActiveTab] = useState("struggles");
 
   // ── Struggles (journal) ──────────────────────────────────────────────────
   const [entry, setEntry] = useState("");
+  const journalKey = uid ? `rewrite_journal_${uid}` : 'rewrite_journal';
   const [entries, setEntries] = useState(() => {
-    const saved = localStorage.getItem('rewrite_journal');
+    const saved = localStorage.getItem(journalKey);
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('rewrite_journal', JSON.stringify(entries));
-  }, [entries]);
+    localStorage.setItem(journalKey, JSON.stringify(entries));
+  }, [entries, journalKey]);
 
   const saveEntry = () => {
     if (!entry.trim()) return;
@@ -28,7 +33,7 @@ export default function SourceCode() {
     };
     setEntries([newEntry, ...entries]);
     setEntry("");
-    recordActivity(); // Earning streak by journaling
+    recordActivity(uid); // Earning streak by journaling
   };
 
   const deleteEntry = (id) => setEntries(entries.filter(e => e.id !== id));
@@ -40,15 +45,16 @@ export default function SourceCode() {
   }).length;
 
   // ── Wins ─────────────────────────────────────────────────────────────────
+  const winsKey = uid ? `rewrite_wins_${uid}` : 'rewrite_wins';
   const [wins, setWins] = useState(() => {
-    const saved = localStorage.getItem('rewrite_wins');
+    const saved = localStorage.getItem(winsKey);
     return saved ? JSON.parse(saved) : [];
   });
   const [newWin, setNewWin] = useState("");
 
   useEffect(() => {
-    localStorage.setItem('rewrite_wins', JSON.stringify(wins));
-  }, [wins]);
+    localStorage.setItem(winsKey, JSON.stringify(wins));
+  }, [wins, winsKey]);
 
   const addWin = () => {
     if (!newWin.trim()) return;
@@ -59,7 +65,7 @@ export default function SourceCode() {
     };
     setWins([win, ...wins]);
     setNewWin("");
-    recordActivity(); // Earning streak by logging a win
+    recordActivity(uid); // Earning streak by logging a win
   };
 
   const deleteWin = (id) => setWins(wins.filter(w => w.id !== id));

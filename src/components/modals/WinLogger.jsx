@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { Plus, Trophy, Trash2 } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 export default function WinLogger() {
+  const { user } = useUser();
+  const uid = user?.id;
+  const winsKey = uid ? `rewrite_wins_${uid}` : 'rewrite_wins';
+
   const [wins, setWins] = useState(() => {
-    const saved = localStorage.getItem('rewrite_wins');
+    const saved = localStorage.getItem(winsKey);
     return saved ? JSON.parse(saved) : [];
   });
   const [newWin, setNewWin] = useState("");
 
   useEffect(() => {
-    localStorage.setItem('rewrite_wins', JSON.stringify(wins));
-  }, [wins]);
+    localStorage.setItem(winsKey, JSON.stringify(wins));
+  }, [wins, winsKey]);
 
   const addWin = () => {
     if (!newWin.trim()) return;
@@ -22,7 +27,7 @@ export default function WinLogger() {
     };
     setWins([win, ...wins]);
     setNewWin("");
-    recordActivity();
+    recordActivity(uid);
   };
 
   const deleteWin = (id) => {
@@ -37,7 +42,6 @@ export default function WinLogger() {
   return (
     <div>
       <div className="mb-6 text-center">
-        {/* Changed from WIN_LOGGER.exe to VICTORY TRACKER */}
         <p className="text-[11px] text-[#888] mb-2">// VICTORY TRACKER</p>
         <p className="text-sm text-[#E0E0E0]">
           "Imposter syndrome can't survive documented evidence of your wins."

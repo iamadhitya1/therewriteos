@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Play, Pause } from "lucide-react";
 import { recordActivity } from "@/utils/streak";
+import { useUser } from "@clerk/clerk-react";
 
 export default function CoolingProtocol() {
+  const { user } = useUser();
   const [isRunning, setIsRunning] = useState(false);
   const [phase, setPhase] = useState("inhale"); // inhale, hold, exhale
   const [cycles, setCycles] = useState(0);
@@ -17,21 +19,21 @@ export default function CoolingProtocol() {
     ];
 
     let currentPhaseIndex = phases.findIndex(p => p.name === phase);
-    
+
     const timeout = setTimeout(() => {
       const nextIndex = (currentPhaseIndex + 1) % phases.length;
       setPhase(phases[nextIndex].name);
       if (nextIndex === 0) {
         setCycles(prev => {
           const next = prev + 1;
-          if (next === 3) recordActivity(); // Earn streak after 3 full cycles
+          if (next === 3) recordActivity(user?.id); // Earn streak after 3 full cycles
           return next;
         });
       }
     }, phases[currentPhaseIndex].duration);
 
     return () => clearTimeout(timeout);
-  }, [isRunning, phase]);
+  }, [isRunning, phase, user?.id]);
 
   const getCircleSize = () => {
     if (!isRunning) return "scale-75";
@@ -62,7 +64,6 @@ export default function CoolingProtocol() {
   return (
     <div className="text-center">
       <div className="mb-6">
-        {/* Changed from COOLING_PROTOCOL.exe to RESET ROUTINE */}
         <p className="text-[11px] text-[#888] mb-2">// RESET ROUTINE</p>
         <p className="text-sm text-[#E0E0E0]">
           "High stress detected. Let's physically lower your heart rate."
@@ -72,9 +73,9 @@ export default function CoolingProtocol() {
       <div className="relative w-64 h-64 mx-auto mb-6 flex items-center justify-center">
         {/* Outer ring */}
         <div className="absolute inset-0 border-2 border-[#333] opacity-30" />
-        
+
         {/* Breathing shape */}
-        <div 
+        <div
           className={`w-40 h-40 bg-[#39FF14]/20 border-2 border-[#39FF14] transition-transform duration-[4000ms] ease-in-out ${getCircleSize()}`}
           style={{ transitionTimingFunction: 'ease-in-out' }}
         >
