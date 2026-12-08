@@ -55,10 +55,69 @@ RewriteOS is one of seven AI tools built under [Rewrite Labs](https://rewritelab
 
 ## Built by
 
-**[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
+**[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student. Builds AI products and open source libraries.
 
 🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/iamadhitya/) · [GitHub](https://github.com/iamadhitya1)
 
 ---
 
 © 2026 M. Adhitya · Rewrite Labs. All rights reserved.
+
+---
+
+## Set up on a new laptop
+
+Install [Git](https://git-scm.com) and [Node.js 22](https://nodejs.org). Then:
+
+```powershell
+git clone https://github.com/iamadhitya1/therewriteos.git therewriteos/rewrite-os
+```
+
+```powershell
+cd therewriteos/rewrite-os
+```
+
+```powershell
+npm ci
+```
+
+### Keys
+
+Create `.env.local` in the project folder. Never commit it. Add the same values in the Vercel
+project under Settings, Environment Variables.
+
+| Name | Where to get it |
+|---|---|
+| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk dashboard, API keys |
+
+### Run, test and deploy
+
+```powershell
+npm run dev
+```
+
+```powershell
+npm test
+```
+
+Deploy. Link the project once. The build script then writes a separate deploy folder:
+
+```powershell
+npx vercel link --project rewriteos
+```
+
+```powershell
+npm run build:vercel
+```
+
+```powershell
+cd ../../rewriteos-deploy
+```
+
+```powershell
+npx vercel --prod
+```
+
+## Licence
+
+All rights reserved. See [LICENSE](LICENSE).
